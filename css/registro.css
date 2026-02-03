@@ -1,0 +1,289 @@
+@font-face {
+  font-family: "KnightWarrior";
+  src: url("../assets/fonts/KnightWarrior-w16n8.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+  --purple: rgb(137, 118, 206);
+  --white: rgb(243, 241, 241);
+  --gray: rgb(85, 72, 84);
+}
+
+
+body {
+  font-family: "KnightWarrior", sans-serif;
+  background: var(--gray);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.register-container {
+  position: relative;
+  width: 420px;
+  background: var(--purple);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px 50px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  text-align: center;
+  border: 15px solid rgb(175, 98, 175);
+}
+
+.register-form h1 {
+  font-size: 4rem;
+  margin-bottom: 25px;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.register-form label {
+  display: block;
+  text-align: left;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  word-spacing: 5px;
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.register-form input[type="text"],
+.register-form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-family: monospace;
+  letter-spacing: 1px;
+  background: rgba(255,255,255,0.9);
+  color: #000;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.register-form input:focus {
+  box-shadow: 0 0 10px purple;
+}
+
+.custom-file-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+#chooseFileBtn {
+  background: rgb(175, 98, 175);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: gold;
+  cursor: pointer;
+  font-family: "KnightWarrior";
+  transition: 0.3s ease;
+}
+
+#chooseFileBtn:hover {
+  filter: contrast(120%);
+  transform: scale(1.05);
+}
+
+#fileName {
+  font-size: 0.9rem;
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+#imagePreviewContainer {
+  margin: 10px auto 20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid rgb(175, 98, 175);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.459) inset;
+  filter: contrast(110%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#imagePreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#botonSub {
+  margin-top: 10px;
+  width: 100%;
+  padding: 15px;
+  font-size: 1.3rem;
+  background: rgb(175, 98, 175);
+  border: none;
+  border-radius: 15px;
+  font-family: "KnightWarrior";
+  letter-spacing: 4px;
+  cursor: pointer;
+  color: gold;
+  transition: 0.3s ease;
+}
+
+#botonSub:hover {
+  text-shadow: 0px 0px 10px gold;
+  transform: scale(1.05);
+}
+
+.buttonBack {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.buttonBack img {
+  width: 60px;
+  height: 60px;
+  filter: hue-rotate(80deg) invert(1);
+  transition: 0.3s ease;
+}
+
+.buttonBack img:hover {
+  transform: scale(1.1);
+  filter: hue-rotate(80deg) invert(1) drop-shadow(0px 0px 10px rgb(255, 0, 64));
+}
+
+
+
+/* Laptop L */
+@media (max-width: 1440px) and (min-width: 1200px) {
+  .register-container {
+    width: 380px;
+    padding: 35px 45px;
+  }
+
+  .register-form h1 {
+    font-size: 3.5rem;
+  }
+
+  #botonSub {
+    font-size: 1.2rem;
+    padding: 12px;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .register-container {
+    width: 360px;
+    padding: 30px 40px;
+  }
+
+  .register-form h1 {
+    font-size: 3rem;
+  }
+
+  #botonSub {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991px) and (min-width: 768px) {
+  .register-container {
+    width: 320px;
+    padding: 25px 35px;
+  }
+
+  .register-form h1 {
+    font-size: 2.5rem;
+  }
+
+  #botonSub {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
+
+.register-form input[type="text"],
+.register-form input[type="password"] {
+  width: 100%;
+  box-sizing: border-box; /* include padding & border in width */
+}
+
+/* Mobile Large, Medium, Small — Full page form */
+@media (max-width: 425px) { /* Mobile L and below */
+  .register-container {
+    position: fixed; /* stick to full viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    padding: 20px;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .register-form h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .register-form input[type="text"],
+  .register-form input[type="password"] {
+    width: 90%;
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  .custom-file-upload {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #chooseFileBtn {
+    width: 70%;
+    padding: 10px;
+  }
+
+  #imagePreviewContainer {
+    width: 100px;
+    height: 100px;
+    border: 4px solid rgb(175, 98, 175);
+  }
+
+  #botonSub {
+    width: 90%;
+    padding: 12px;
+    font-size: 1.1rem;
+  }
+
+  .buttonBack {
+    top: 10px;
+    left: 10px;
+  }
+
+  .buttonBack img {
+    width: 50px;
+    height: 50px;
+  }
+}
+

@@ -1,0 +1,488 @@
+@font-face {
+    font-family: "Bloodrops";
+    src: url("../assets/fonts/BloodropspersonaluseBold-mL0g2.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DripOctober";
+    src: url("../assets/fonts/DripOctober-vm0JA.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "FizzyBlood";
+    src: url("../assets/fonts/FizzybloodpersonaluseBold-K7q0l.otf") format("opentype"),
+        url("../assets/fonts/FizzybloodpersonaluseBold-MVxpn.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "HomeVideo";
+    src: url("../assets/fonts/HomeVideo-BLG6G.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "HomeVideo";
+    src: url("../assets/fonts/HomeVideoBold-R90Dv.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "KnightWarrior";
+    src: url("../assets/fonts/KnightWarrior-w16n8.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+/* -------------------------------------- */
+/* -------------------------------------- */
+/* -------------------------------------- */
+
+@keyframes container {
+    0% {
+        top: -100%;
+    }
+
+    50% {
+        top: 5%;
+    }
+
+    100% {
+        top: 0%;
+    }
+}
+
+@keyframes titulo {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes pulseRed {
+    0% {
+        box-shadow: 0px 0px 50px rgba(209, 0, 0, 0.493) inset;
+    }
+
+    50% {
+        box-shadow: 0px 0px 200px rgb(209, 0, 0) inset;
+    }
+
+    100% {
+        box-shadow: 0px 0px 50px rgba(209, 0, 0, 0.459) inset;
+    }
+}
+
+
+@keyframes dropDown {
+    0% {
+        top: -100%;
+    }
+
+    50% {
+        top: 5%;
+    }
+
+    100% {
+        top: -3%;
+    }
+}
+
+@keyframes sword {
+    0% {
+        top: -100%;
+    }
+
+    100% {
+        top: 200%;
+    }
+}
+
+/* ------------------------------------- */
+/* ------------------------------------- */
+/* ------------------------------------- */
+* {
+    padding: 0;
+    margin: 0;
+    cursor: url("../assets/img/cursor_default.png") 16 16, auto;
+}
+
+img,
+iframe,
+video,
+svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    background: none;
+    border: none;
+}
+
+:root {
+    --purple: rgb(137, 118, 206);
+    --white: rgb(243, 241, 241);
+    --gray: rgb(85, 72, 84);
+}
+
+body {
+    background: rgb(85, 72, 84);
+    overflow: hidden;
+    cursor: url("../assets/img/cursor_default.png") 16 16, auto;
+    user-select: none;
+    display: flex;
+    transition: 0.5s ease;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100vh;
+}
+
+
+#container {
+    top: -100%;
+    width: 550px;
+    border-radius: 70px;
+    height: 550px;
+    font-family: "KnightWarrior";
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: 0.5s ease;
+    /* was 0.5s */
+    justify-content: space-around;
+    align-items: center;
+    color: var(--white);
+    letter-spacing: 0.3em;
+    border: 15px solid rgb(175, 98, 175);
+    box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.445);
+    background: var(--purple);
+    animation: none;
+}
+
+#form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 70px;
+    justify-content: center;
+    gap: 50px;
+}
+
+#form input {
+    border: none;
+    outline: none;
+    width: 230px;
+    height: 30px;
+    transition: 0.5s ease;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    text-align: center;
+    font-family: "HomeVideo";
+    transition: 0.3s ease;
+    letter-spacing: 1px;
+}
+
+#form label {
+    font-size: 18px;
+}
+
+#form input:focus {
+    border: 3px solid rgb(146, 71, 146);
+}
+
+#form div {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#form h1 {
+    transition: 0.5s ease;
+    font-size: 104px;
+    margin-top: -90px;
+}
+
+.passwordBox {
+    transition: 0.5s ease;
+}
+
+.usernameBox {
+    transition: 0.5s ease;
+}
+
+
+
+#btnLogin {
+    width: 150px;
+    height: 60px;
+    display: flex;
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    translate: -50% -50%;
+    align-items: center;
+    cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+    background: rgb(146, 71, 146);
+    justify-content: center;
+    border: 5px solid rgb(175, 98, 175);
+    border-radius: 20px;
+    display: flex;
+    transition: 0.5s ease;
+}
+
+#sword {
+    width: 30px;
+    filter: brightness(0%) invert(1);
+    transform: rotate(90deg);
+}
+
+#sword-abs {
+    filter: brightness(0) invert(1);
+    width: 300px;
+    transform: rotate(180deg);
+    position: absolute;
+    top: 200%;
+    animation: sword 1.5s linear;
+}
+
+#btnLogin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 0px var(--purple) inset;
+}
+
+#svg1 {
+    position: absolute;
+    width: 50px;
+    right: 20%;
+    opacity: 0;
+    transition: 0.5s ease;
+    color: rgba(209, 0, 0, 1);
+    top: 49%;
+    translate: 0% -50%;
+}
+
+#svg2 {
+    position: absolute;
+    width: 50px;
+    opacity: 0;
+    transition: 0.5s ease;
+    right: 20%;
+    top: 73%;
+    color: rgba(209, 0, 0, 1);
+    translate: 0% -50%;
+}
+
+#svglogged {
+    display: none;
+    position: absolute;
+    width: 300px;
+    color: rgb(255, 255, 255);
+}
+
+#registerBox {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--purple);
+    left: 50%;
+    clip-path: polygon(0% 0%, 0% 100%, 50% 60%, 100% 100%, 100% 0%);
+    top: 80%;
+    transition: 0.5s ease;
+    z-index: -1;
+    cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+    translate: -50% -50%;
+}
+
+#registerBox::before {
+    content: 'Register';
+    position: absolute;
+    bottom: 43%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 33px;
+}
+
+#loggedBox {
+    width: 550px;
+    position: absolute;
+    height: 550px;
+    /* if value = 0px and return error --> change back to 550px both for width*/
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    left: 50%;
+    translate: -50% -50%;
+    top: 50%;
+    display: none;
+    /* for js change back to flex (already written above)*/
+    opacity: 0;
+    /* for js change back to 1 or remove the line ty*/
+    flex-direction: column;
+    background: rgb(94, 32, 122);
+    border-radius: 70px;
+    z-index: 1;
+    transition: 0.5s ease;
+}
+
+#loggedBox::before {
+    content: '';
+    position: absolute;
+    height: 550px;
+    width: 550px;
+    padding: 10px;
+    background-size: 300%;
+    left: 0;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.664) inset;
+    filter: blur(0.3px) contrast(120%) brightness(1000%);
+    top: 0;
+    background: url("https://i.pinimg.com/originals/69/e2/7c/69e27c177766a3cb153b37682b22186c.gif");
+    z-index: -1;
+    background-size: 150%;
+    border-radius: 70px;
+    transition: background-position 0.1s ease-out;
+    background-position: var(--bg-pos, center);
+}
+
+#heroIconBox {
+    width: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 15px solid white;
+    height: 200px;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.418) inset;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0);
+}
+
+
+
+#heroStatBox {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#usernametitle {
+    font-size: 37px;
+    text-shadow: 0px 0px 15px white;
+    padding: 10px;
+    font-weight: 1000;
+    font-family: "HomeVideo";
+}
+
+.heroStatLevelBox {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 16px;
+    align-items: center;
+}
+
+#heroLevel {
+    text-shadow: 0px 0px 10px white;
+}
+
+
+#confirmBox {
+    display: flex;
+    justify-content: center;
+    gap: 250px;
+    transition: 0.3s ease;
+    opacity: 0;
+}
+
+#confirmBox svg {
+    width: 30px;
+}
+
+#confirmBox button {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+    align-items: center;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+#confirmBox button:hover {
+    transform: scale(1.2);
+}
+
+#confirmBtn {
+    background: rgb(53, 255, 53);
+    box-shadow: 0px 0px 30px rgb(53, 255, 53);
+}
+
+#confirmBtn svg {
+    color: rgb(255, 255, 255);
+}
+
+#denyBtn {
+    background: rgb(255, 52, 52);
+    box-shadow: 0px 0px 30px rgb(255, 52, 52);
+    color: white;
+}
+
+@media screen and (max-device-width: 759px) {
+    #registerBox {
+        clip-path: polygon(0% 0%, 0% 65%, 50% 50%, 100% 65%, 100% 0%);
+    }
+
+    #registerBox::before {
+        bottom: 50%;
+    }
+
+    #loggedBox::before {
+        width: 340px;
+    }
+
+    #loggedBox {
+        width: 340px;
+    }
+
+    #confirmBox {
+        justify-content: none;
+        gap: 140px;
+    }
+
+    #container {
+        width: 340px;
+    }
+
+    body {
+        padding: 0;
+
+    }
+}

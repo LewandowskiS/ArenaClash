@@ -1,0 +1,1781 @@
+/* fonts */
+@font-face {
+  font-family: "Bloodrops";
+  src: url("../assets/fonts/BloodropspersonaluseBold-mL0g2.otf")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DripOctober";
+  src: url("../assets/fonts/DripOctober-vm0JA.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FizzyBlood";
+  src: url("../assets/fonts/FizzybloodpersonaluseBold-K7q0l.otf")
+      format("opentype"),
+    url("../assets/fonts/FizzybloodpersonaluseBold-MVxpn.otf")
+      format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HomeVideo";
+  src: url("../assets/fonts/HomeVideo-BLG6G.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HomeVideo";
+  src: url("../assets/fonts/HomeVideoBold-R90Dv.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KnightWarrior";
+  src: url("../assets/fonts/KnightWarrior-w16n8.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* base reset */
+* {
+  padding: 0;
+  margin: 0;
+
+  cursor: url("../assets/img/cursor_default.png") 16 16, auto;
+}
+img,
+iframe,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:root {
+  --purple: rgb(137, 118, 206);
+  --white: rgb(243, 241, 241);
+  --gray: rgb(85, 72, 84);
+  --gold: #ffcc00;
+  --accent: rgb(250, 8, 250);
+}
+
+/* body / background */
+body {
+  background: rgb(85, 72, 84);
+  overflow: hidden;
+  display: flex;
+  transition: 0.5s ease;
+  font-family: "KnightWarrior";
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  opacity: 1;
+  animation: loadIn 1.5s linear;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url("../assets/img/background.png");
+  background-size: 120%;
+  background-position: bottom left;
+  filter: brightness(50%) contrast(120%) blur(5px);
+  animation: animateBackground 50s infinite;
+  box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.445) inset;
+}
+
+body.night::before {
+  background: url("../assets/img/background_night.jpg");
+  background-size: 120%;
+  background-position: bottom left;
+  filter: brightness(60%) contrast(110%) blur(4px);
+  animation: animateBackground 60s infinite;
+}
+
+/* animations */
+@keyframes animateBackground {
+  0% {
+    background-position: bottom left;
+  }
+  50% {
+    background-position: bottom right;
+  }
+  100% {
+    background-position: bottom left;
+  }
+}
+@keyframes loadIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes characterMv {
+  0% {
+    bottom: -10%;
+  }
+  50% {
+    bottom: -11%;
+  }
+  100% {
+    bottom: -10%;
+  }
+}
+
+/* main character */
+#character {
+  width: 550px;
+  height: 100vh;
+  display: flex;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+  bottom: -10%;
+  transition: 0.8s ease;
+  animation: characterMv 3s infinite linear;
+}
+#character img {
+  width: 550px;
+  filter: contrast(120%) brightness(80%);
+}
+
+#characterName {
+  color: white;
+  font-size: 244px;
+  text-shadow: 0px 0px 20px white;
+  position: absolute;
+  z-index: 0;
+  top: 1%;
+  letter-spacing: 0.1em;
+}
+
+/* user info */
+#userInfo {
+  position: absolute;
+  left: 1%;
+  top: 5%;
+  width: 300px;
+  height: 300px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.281);
+  gap: 50px;
+  padding: 20px;
+  background: var(--purple);
+  align-items: center;
+  text-align: center;
+}
+
+#username {
+  color: rgb(255, 218, 7);
+  font-size: 49px;
+  letter-spacing: 5px;
+}
+#userInfo div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 150px;
+  padding: 5px;
+  border: 5px solid black;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  border-radius: 30px;
+  color: white;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.418) inset;
+  letter-spacing: 5px;
+}
+#userInfo h3 {
+  font-size: 25px;
+  color: black;
+}
+
+/* champion selector */
+#champSelectBox {
+  width: 500px;
+  height: 650px;
+  background: var(--purple);
+  border-radius: 30px;
+  align-items: flex-start;
+  padding: 20px;
+  right: 2%;
+  display: flex;
+  flex-wrap: wrap;
+  position: absolute;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.288);
+  top: 40%;
+  translate: 0% -50%;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+#champSelectBox div {
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.363) inset;
+  width: 140px;
+  border: 5px solid var(--purple);
+  height: 140px;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto !important;
+  border-radius: 20px;
+  transition: 0.7s ease;
+}
+#champSelectBox div:hover {
+  transform: scale(1.1);
+  filter: brightness(100%);
+  border: 5px solid rgb(250, 8, 250);
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.521) inset;
+}
+
+/* option bar */
+#selectOptionsBox {
+  display: flex;
+  width: 100%;
+  height: 80px;
+  background: var(--purple);
+  position: absolute;
+  left: 0;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.295);
+  bottom: 0;
+  padding: 10px;
+  justify-content: space-around;
+  align-items: center;
+}
+#selectOptionsBox button {
+  width: 180px;
+  height: 60px;
+  transition: 0.5s ease;
+  border: none;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  border-radius: 50px;
+  transition: 0.5s ease;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.301);
+}
+#selectOptionsBox button:hover {
+  transform: scale(1.1);
+}
+
+#logout {
+  background-color: rgb(201, 76, 76);
+  color: white;
+  font-size: 28px;
+  font-family: "KnightWarrior";
+  letter-spacing: 5px;
+}
+#settings {
+  background-color: rgb(202, 157, 198);
+  color: white;
+  font-size: 28px;
+  font-family: "KnightWarrior";
+  letter-spacing: 2px;
+}
+#playBtn {
+  background: rgb(255, 218, 7);
+  color: white;
+  font-size: 28px;
+  font-family: "KnightWarrior";
+  letter-spacing: 2px;
+}
+
+/* hero box (dynamic) */
+.hero-box {
+  width: 140px;
+  height: 140px;
+  border-radius: 20px;
+  border: 5px solid var(--purple);
+  overflow: hidden;
+  position: relative;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  transition: 0.4s ease;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.363) inset;
+  filter: brightness(30%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222;
+}
+.hero-box:hover {
+  transform: scale(1.1);
+  filter: brightness(100%);
+  border-color: rgb(250, 8, 250);
+}
+.hero-box img.hero-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: 0.4s ease;
+}
+.hero-box p {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-family: "KnightWarrior";
+  font-size: 18px;
+  letter-spacing: 1px;
+  padding: 5px 0;
+  margin: 0;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+.hero-box.selected {
+  filter: brightness(100%);
+  border-color: rgb(250, 8, 250);
+  box-shadow: 0 0 40px rgba(250, 8, 250, 0.7) inset;
+}
+
+/* hero points box */
+#heroPointsBox {
+  width: 350px;
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  height: 130px;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 30px;
+  left: 1%;
+  top: 60%;
+  background: var(--purple);
+  z-index: 3;
+}
+#heroPointsBox::before {
+  content: "Hero Points";
+  position: absolute;
+  width: 65%;
+  top: -50%;
+  border-radius: 30px;
+  border: 5px solid rgb(0, 0, 0);
+  z-index: -999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 34px;
+  padding: 5px;
+  letter-spacing: 2px;
+  height: 30%;
+  color: black;
+  background: var(--purple);
+}
+.hpIcon {
+  border: 8px solid rgb(78, 26, 78);
+  width: 80px;
+  position: relative;
+  background: rgb(235, 199, 84);
+  height: 80px;
+  box-shadow: 0px 0px 10px black;
+  border-radius: 50%;
+}
+.hpIcon::before {
+  content: "HP";
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 33px;
+  letter-spacing: 3px;
+  color: rgb(78, 26, 78);
+}
+#heroPoints {
+  color: black;
+  font-size: 80px;
+}
+
+/* modal cajaPrincipal (settings) */
+#cajaPrincipal {
+  width: 80vw;
+  height: 70vh;
+  border-radius: 30px;
+  position: relative;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 999;
+  padding: 40px;
+  background: rgba(137, 118, 206, 0.95);
+  border: 15px solid #ffcc00;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.4s ease;
+}
+#cajaPrincipal.showing {
+  opacity: 1;
+  transform: translateY(0);
+}
+#cajaPrincipal.closing {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+#cajaContent {
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+#cajaContent > div {
+  width: 50%;
+  height: 80%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#cajaPrincipal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  filter: blur(4px);
+}
+
+#cajaPrincipal::before {
+  content: "";
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  height: calc(100% - 80px);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* EFECTOS FANCY oo NIGHT */
+
+/* ===== Fancy mode (active when .fancy applied) ===== */
+#cajaPrincipal.fancy {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 0, 67, 0.95),
+    rgba(24, 0, 31, 0.95)
+  );
+  border: 15px solid #ffcc00;
+  box-shadow: 0 0 25px #ffcc00;
+}
+
+/* optional shimmer animation */
+@keyframes fancyPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 25px #ffcc00;
+  }
+  50% {
+    box-shadow: 0 0 45px #ffd700;
+  }
+}
+#cajaPrincipal.fancy {
+  animation: fancyPulse 3s infinite ease-in-out;
+}
+
+/* keep interior accents gold in fancy mode */
+#cajaPrincipal.fancy #nickname,
+#cajaPrincipal.fancy #derecha h2 {
+  color: #ffcc00;
+  text-shadow: 0 0 6px #ffcc00;
+}
+
+#cajaPrincipal.fancy #derecha input[type="text"] {
+  border: 2px solid #ffcc00;
+  background-color: rgba(0, 0, 80, 0.35);
+}
+
+#cajaPrincipal.fancy #btnRegresar,
+#cajaPrincipal.fancy #btnDelete {
+  background: linear-gradient(135deg, #ffcc00, #ff8800);
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+/* izquierda / derecha settings */
+#izquierda {
+  text-align: center;
+}
+#nickname {
+  color: purple !important;
+  font-size: 49px;
+  padding: 3px 0px 3px 0px;
+  letter-spacing: 5px;
+  background: gold;
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+#userIcon {
+  background: purple;
+  border: 4px solid gold;
+  box-shadow: 0px 0px 10px gold;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  transition: 0.5s ease;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#userIcon:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ffee58, #ffcc00);
+  box-shadow: 0 0 25px rgba(255, 204, 0, 1);
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+}
+#userLevel {
+  font-size: 50px;
+  color: purple;
+  border-bottom: 1px solid purple;
+  text-shadow: 0px 0px 10px purple;
+  letter-spacing: 5px;
+}
+
+#cajaPrincipal #level {
+  font-size: 40px;
+  margin-top: 30px;
+  width: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  height: 50px;
+  background: gold;
+  box-shadow: 0px 0px 20px gold;
+  color: rgb(67, 4, 139);
+  text-shadow: 0px 0px 5px black;
+}
+
+#btnsRight {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 50px;
+}
+
+#btnRegresar,
+#btnDelete {
+  background: gold !important;
+  border: none !important;
+  color: purple !important;
+  font-size: 20px;
+  letter-spacing: 3px;
+  font-family: "KnightWarrior";
+  padding: 15px 25px;
+  border-radius: 10px;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  margin-top: 20px;
+  transition: 0.3s ease;
+}
+#btnRegresar:hover,
+#btnDelete:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ffee58, #ffcc00);
+  box-shadow: 0 0 25px rgba(255, 204, 0, 1);
+}
+
+#btnDelete:hover {
+  background: rgb(185, 67, 67) !important;
+  color: white !important;
+  box-shadow: 0px 0px 10px rgb(185, 67, 67) !important;
+}
+
+/* derecha settings */
+#derecha {
+  width: 45%;
+  text-align: left;
+  display: flex;
+  gap: 50px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+#derecha h2 {
+  font-size: 80px;
+  letter-spacing: 10px;
+  border-bottom: 1px solid gold;
+  color: gold !important;
+  margin-bottom: 15px;
+  text-shadow: 0 0 6px #ffcc00;
+}
+
+#derecha form {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  flex-direction: column;
+}
+
+#derecha label {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 5px;
+}
+#derecha #confir {
+  display: none;
+}
+#derecha #confirPass {
+  display: none;
+}
+
+#botones {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  margin-top: 10px;
+}
+#botones input {
+  flex: 1;
+  margin: 0 5px;
+}
+#derecha input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  transition: 0.4s ease;
+  border: 2px solid gold !important;
+  border-radius: 10px;
+  background-color: rgba(255, 217, 0, 0.24) !important;
+  color: #fff;
+  font-weight: 1000;
+  font-family: monospace, cursive;
+  font-size: 15px;
+  outline: none;
+}
+#derecha input:focus {
+  box-shadow: 0 0 10px gold;
+}
+#botones input {
+  background: gold;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-family: "KnightWarrior";
+  letter-spacing: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#botones input:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ffee58, #ffcc00);
+  box-shadow: 0 0 25px rgba(255, 204, 0, 1);
+}
+
+/* confirm delete dialog */
+#confirmDeleteDialog {
+  border: none;
+  padding: 20px;
+  text-align: center;
+  border-radius: 30px;
+  position: relative;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 999;
+}
+#confirmDeleteDialog button {
+  margin: 10px;
+  padding: 5px 15px;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  border-radius: 5px;
+}
+#confirmDeleteDialog button:hover {
+  box-shadow: 0 0 10px #ffcc00;
+}
+
+/* leaderboard icon */
+#leaderboard {
+  position: absolute;
+  top: 22px;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto !important;
+  transition: 0.5s ease;
+  right: 30px;
+  background: rgb(59, 11, 59);
+  padding: 5px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.61);
+  border-radius: 10px;
+  border: 3px solid rgb(255, 218, 7);
+}
+#leaderboard:hover {
+  transform: scale(1.1);
+  filter: brightness(110%) contrast(120%);
+  box-shadow: 0px 0px 10px rgba(255, 218, 7, 0.603);
+}
+#leaderboard svg {
+  color: rgb(255, 218, 7);
+  width: 40px;
+  height: 40px;
+}
+
+#heroes {
+  display: none;
+}
+
+/* hero search */
+#heroSearch {
+  width: 90%;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  border: 3px solid var(--purple);
+  font-family: "KnightWarrior";
+  font-size: 22px;
+  outline: none;
+  transition: 0.3s ease;
+  background: #fff;
+  color: #222;
+}
+#heroSearch::placeholder {
+  color: #555;
+  font-style: italic;
+}
+#heroSearch:focus {
+  border-color: rgb(250, 8, 250);
+  box-shadow: 0 0 15px rgba(250, 8, 250, 0.6);
+}
+
+/* Diseños de Hover DIVS */
+/* Lo aplicara en JS */
+#userInfo.fancy {
+  background: rgba(68, 0, 88, 0.7);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+}
+
+#userInfo.fancy #username {
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+#userInfo.fancy div {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.15);
+  border: none;
+  transform: scale(1.03);
+  transition: all 0.3s ease;
+}
+
+#userInfo.fancy div:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.06);
+}
+
+#heroPointsBox.fancy {
+  background: rgba(68, 0, 88, 0.7);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  transform: scale(1.03);
+  transition: all 0.4s ease;
+}
+
+#heroPointsBox.fancy::before {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffd700;
+  border-color: rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+#heroPointsBox.fancy .hpIcon {
+  border-color: rgba(255, 215, 0, 0.6);
+  background: rgba(235, 199, 84, 0.8);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  transform: scale(1.08);
+  transition: all 0.3s ease;
+}
+
+#heroPointsBox.fancy #heroPoints {
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+/* FANCY hover style for selectOptionsBox */
+#selectOptionsBox.fancy {
+  background: rgba(68, 0, 88, 0.7);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+}
+
+/* Buttons glow and pop when the bar is hovered */
+#selectOptionsBox.fancy button {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* Each button keeps its identity color but gets glow tint */
+#selectOptionsBox.fancy #logout {
+  background: rgba(201, 76, 76, 0.5);
+  color: rgba(255, 80, 80, 0.7);
+  text-shadow: 0 0 10px rgba(255, 80, 80, 0.7);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+#selectOptionsBox.fancy #settings {
+  background: rgba(202, 157, 198, 0.5);
+  color: rgba(255, 215, 255, 0.6);
+  text-shadow: 0 0 10px rgba(255, 215, 255, 0.6);
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.5);
+}
+
+#selectOptionsBox.fancy #playBtn {
+  background: rgba(255, 218, 7, 0.5);
+  color: rgba(255, 255, 120, 0.7);
+  text-shadow: 0 0 10px rgba(255, 255, 120, 0.7);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+#champSelectBox.fancy {
+  background: rgba(68, 0, 88, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: 0px 0px 35px rgba(0, 0, 0, 0.5),
+    inset 0 0 25px rgba(255, 0, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+  transition: all 0.4s ease;
+}
+
+#champSelectBox.fancy div {
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+#champSelectBox.fancy div:hover {
+  transform: scale(1.15) rotate(1deg);
+  border: 5px solid rgb(255, 0, 255);
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.6),
+    inset 0 0 25px rgba(255, 0, 255, 0.2);
+  filter: brightness(110%);
+}
+
+#characterName.fancy {
+  color: gold;
+  font-size: 244px;
+  text-shadow: 0px 0px 20px gold;
+  position: absolute;
+  z-index: 0;
+  top: 1%;
+  letter-spacing: 0.1em;
+}
+
+#fancyToggleBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+#fancyToggleBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+#fancyToggleBtn svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  transition: 0.3s ease;
+}
+
+#fancyToggleBtn.active svg {
+  fill: gold;
+  transform: rotate(-20deg);
+}
+
+#levelNotice.fancy {
+  color: rgba(255, 217, 0, 0.548);
+}
+
+/* ====== Level Window ====== */
+/* ====== LEVEL WINDOW (improved layout, same theme) ====== */
+/* ====== LEVEL WINDOW (improved, keeps same IDs & classes) ====== */
+/* ====== Level Window ====== */
+/* ====== LEVEL WINDOW (improved, keeps same IDs & classes) ====== */
+#levelWindow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  border: 10px solid var(--purple);
+  border-radius: 15px;
+  background: rgb(218, 217, 211);
+  color: white;
+  width: 80%;
+  max-width: 900px;
+  padding: 22px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-sizing: border-box;
+  min-height: 420px;
+  max-height: 85vh;
+  overflow: hidden;
+}
+
+/* only flex when shown */
+#levelWindow.showing {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+#levelWindow.closing {
+  opacity: 0;
+  transform: translate(-50%, -55%);
+}
+
+/* backdrop blur */
+#levelWindow::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* main container */
+#levelContent {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative; /* allows absolutely positioned close button */
+}
+
+/* left & right panels */
+#levelIzq,
+#levelDer {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.329) inset;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* hero name: fits perfectly now */
+#levelHeroName {
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--purple);
+  text-shadow: 0 0 10px var(--purple);
+  letter-spacing: 6px;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  word-break: break-word;
+  padding: 4px 6px;
+}
+
+/* hero image */
+#levelIzq img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  margin: 6px auto 12px;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+  border: 3px solid var(--purple);
+  box-shadow: 0px 0px 30px var(--purple) inset;
+}
+
+/* hero info */
+#heroInfo {
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 10px 12px;
+  border-radius: 10px;
+  width: 100%;
+  letter-spacing: 4px;
+  color: black;
+  text-align: center;
+}
+
+/* abilities column */
+#levelDer h2 {
+  font-size: 1.4rem;
+  letter-spacing: 5px;
+  margin-bottom: 6px;
+  color: var(--purple);
+  width: 100%;
+  text-align: center;
+}
+
+#abilitiesContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 6px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  max-height: none;
+}
+
+/* scrollbar */
+#abilitiesContainer::-webkit-scrollbar {
+  width: 8px;
+}
+#abilitiesContainer::-webkit-scrollbar-thumb {
+  /* Change second linear value to color to heroes color */
+  background: linear-gradient(180deg, var(--purple), rgba(194, 39, 255, 0.7));
+  border-radius: 8px;
+}
+
+/* ability card */
+.ability-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.158);
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  color: #fff;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+  box-sizing: border-box;
+}
+.ability-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  background: rgba(
+    67,
+    1,
+    80,
+    0.2
+  ); /* Change to hero color but with same opacity */
+}
+
+.ability-icon {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  border: 3px solid var(--purple); /* Change color to heroes color */
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.02);
+}
+.ability-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  flex: 1 1 auto;
+}
+.ability-info h3 {
+  color: var(--purple); /* Change color to heroes color */
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+.ability-info p {
+  font-size: 13px;
+  margin: 0;
+  color: black;
+  letter-spacing: 1px;
+}
+.ability-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+  color: #fff;
+}
+.ability-meta .meta-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.meta-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.95;
+}
+
+/* notice */
+#levelNotice {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 1000;
+  color: rgba(128, 0, 0, 0.644);
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* buttons */
+#levelUp {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#levelUpBtn {
+  background: var(--purple);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 50px;
+  color: white;
+  letter-spacing: 3px;
+  transition: 0.3s ease !important;
+  font-family: "KnightWarrior";
+  font-weight: bold;
+  cursor: url("../assets/img/cursor_hover.png");
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  font-size: 1rem;
+}
+
+#levelUpBtn svg {
+  color: white;
+  filter: drop-shadow(0px 0px 3px rgb(255, 255, 255));
+  width: 35px;
+}
+
+/* absolute position for exit button */
+#levelBtnExit {
+  position: absolute;
+  background: rgb(230, 91, 91);
+  color: black;
+  font-family: "KnightWarrior";
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  border-radius: 50%;
+  border: none;
+  padding: 10px;
+  transition: 0.3s ease;
+  cursor: url("../assets/img/cursor_hover.png");
+  font-size: 0.9rem;
+}
+
+#levelBtnExit svg {
+  width: 20px;
+  filter: drop-shadow(0px 0px 3px black);
+}
+
+#levelBtnExit:hover {
+  transform: scale(1.2);
+}
+#levelUpBtn:hover {
+  transform: translateY(-3px);
+  cursor: url("../assets/img/cursor_hover.png");
+  box-shadow: 0 8px 20px rgba(255, 204, 0, 0.25);
+}
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+  #levelWindow {
+    width: 92%;
+    padding: 14px;
+    min-height: 380px;
+  }
+  #levelHeroName {
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 5px;
+  }
+  #levelContent {
+    gap: 14px;
+    flex-direction: column;
+  }
+  #levelIzq,
+  #levelDer {
+    width: 100%;
+    max-height: none;
+  }
+  #abilitiesContainer {
+    max-height: 240px;
+  }
+  #levelIzq img {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  #levelWindow {
+    padding: 12px;
+    min-height: 360px;
+  }
+  #levelHeroName {
+    font-size: clamp(18px, 6vw, 28px);
+    letter-spacing: 3px;
+  }
+  .ability-card {
+    padding: 8px;
+    gap: 8px;
+  }
+  .ability-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/*=================================================*/
+/*              Responsive Design
+/*=================================================*/
+@media screen and (max-width: 1700px) and (min-width: 1301px) {
+  #champSelectBox {
+    display: flex;
+  }
+  #characterName {
+    display: none;
+  }
+  body::before {
+    background-size: cover;
+  }
+}
+@media screen and (max-width: 1300px) and (min-width: 1001px) {
+  #character {
+    display: none;
+  }
+  #champSelectBox {
+    display: flex;
+  }
+  #characterName {
+    display: none;
+  }
+  body::before {
+    background-size: cover;
+  }
+}
+@media screen and (max-width: 1000px) and (min-width: 801px) {
+  #character {
+    display: none;
+  }
+  #characterName {
+    display: none;
+  }
+  #heroPointsBox {
+    width: 25%;
+  }
+  #heroPointsBox::before {
+    font-size: 100%;
+  }
+  #userInfo {
+    width: 20%;
+  }
+  #leaderboard {
+    width: 50px;
+    height: 50px;
+  }
+  #levelBox,
+  #combatWinsBox {
+    width: 80px;
+  }
+  #username {
+    margin-right: 50px;
+  }
+  #champSelectBox {
+    display: flex;
+  }
+}
+@media screen and (max-width: 800px) {
+  #characterName {
+    display: none;
+  }
+  #champSelectBox {
+    display: none;
+    width: 400;
+    height: 580px;
+    right: 50%;
+    translate: 50% -50%;
+  }
+  #heroes {
+    display: flex;
+    align-items: center;
+    top: 22px;
+    z-index: 1000;
+    position: absolute;
+    top: 22px;
+    cursor: url("../assets/img/cursor_hover.png") 16 16, auto !important;
+    transition: 0.5s ease;
+    right: 30px;
+    background: rgb(59, 11, 59);
+    padding: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.61);
+    border-radius: 10px;
+    border: 3px solid rgb(255, 218, 7);
+    width: 75px;
+    height: 75px;
+    right: 5px;
+  }
+  #heroes svg {
+    max-width: 100%;
+    height: auto;
+    color: rgb(255, 218, 7);
+    width: 75px;
+    height: 75px;
+  }
+  #character {
+    left: 200px;
+  }
+}
+
+/* =============== Large screens (1600px+) =============== */
+
+@media screen and (min-width: 2560px) {
+  body {
+    width: 100% !important;
+  }
+
+  #character {
+    width: 1000px;
+    left: 50%;
+    bottom: -20% !important;
+  }
+
+  #character img {
+    transform: scale(1.5);
+  }
+
+  #characterName {
+    font-size: 400px !important;
+  }
+
+  #champSelectBox {
+    transform: scale(1.5) !important;
+    right: 6%;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  #character img {
+    width: 420px;
+    height: auto;
+  }
+  #userInfo {
+    transform: scale(1.1);
+  }
+  #selectOptionsBox {
+    transform: scale(1.2);
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  #character {
+    left: 45%;
+    translate: -50% 0;
+  }
+
+  #character img {
+    width: 820px !important;
+    height: auto;
+  }
+  #userInfo {
+    transform: scale(1.1);
+  }
+  #selectOptionsBox {
+    transform: scale(1.2);
+  }
+}
+
+/* =============== Standard desktop (1000px–1599px) =============== */
+@media screen and (max-width: 1599px) and (min-width: 1000px) {
+  #character img {
+    width: 340px;
+  }
+  h1#characterName {
+    font-size: 4rem;
+  }
+  #userInfo {
+    transform: scale(0.95);
+  }
+}
+
+/* =============== Small laptop / large tablet (768px–999px) =============== */
+@media screen and (max-width: 999px) and (min-width: 768px) {
+  h1#characterName {
+    font-size: 3.2rem;
+  }
+  #character img {
+    width: 260px;
+  }
+  #userInfo {
+    top: 4%;
+    right: 2%;
+    transform: scale(0.85);
+  }
+  #selectOptionsBox {
+    bottom: 4%;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  #heroPointsBox {
+    bottom: 10%;
+  }
+}
+
+/* =============== Tablet (600px–767px) =============== */
+@media screen and (max-width: 768px) and (min-width: 600px) {
+  body {
+    overflow: hidden !important;
+  }
+
+  body::before {
+    background-size: cover !important;
+  }
+
+  h1#characterName {
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+  }
+  #character {
+    display: none;
+  }
+  #userInfo {
+    top: 0%;
+    width: 650px;
+    height: 100px;
+    display: flex;
+    transform: scale(0.75);
+    left: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+
+  #userInfo #username {
+    position: absolute;
+    top: 0;
+  }
+
+  #userInfo #levelBox {
+    position: absolute;
+    bottom: 10px;
+    left: 15%;
+  }
+
+  #leaderboard {
+    width: 80px;
+    height: 80%;
+    display: flex;
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+    right: 10px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  #userInfo #combatWinsBox {
+    position: absolute;
+    right: 15%;
+    bottom: 10px;
+  }
+
+  #selectOptionsBox {
+    flex-direction: row;
+    gap: 15px;
+    bottom: 0%;
+    background: transparent !important;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #selectOptionsBox button {
+    padding: 5px;
+    box-shadow: none !important;
+  }
+
+  #heroPointsBox {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    width: 120px;
+    left: 3%;
+    top: 40%;
+    translate: 0% 0;
+  }
+
+  #heroPointsBox::before {
+    font-size: 20px;
+    width: 100px;
+    height: 50px;
+    top: -30%;
+    text-align: center;
+  }
+
+  #cajaPrincipal,
+  #levelWindow {
+    width: 92vw;
+    height: 88vh;
+  }
+
+  #heroes {
+    width: 50px;
+    height: 50px;
+    left: 20px;
+  }
+
+  #fancyToggleBtn {
+    right: 20px;
+    z-index: 0;
+    position: absolute;
+    border-radius: 10px;
+  }
+
+  #champSelectBox {
+    width: 370px !important;
+    max-height: 550px;
+    top: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #champSelectBox div {
+    width: 100px;
+    height: 100px;
+  }
+
+  #character {
+    display: flex;
+    bottom: -20% !important;
+  }
+
+  #character img {
+    width: 900px;
+    object-fit: contain;
+  }
+}
+
+/* =============== Mobile large (480px–599px) =============== */
+@media screen and (max-width: 599px) and (min-width: 480px) {
+  h1#characterName {
+    font-size: 2.2rem;
+    letter-spacing: 0.15em;
+  }
+  #character {
+    display: none;
+  }
+  #userInfo {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+  }
+  #selectOptionsBox {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  #heroPointsBox {
+    bottom: 18%;
+  }
+  dialog#cajaPrincipal,
+  dialog#levelWindow {
+    width: 90vw;
+    height: 85vh;
+  }
+}
+
+/* =============== Mobile medium (360px–479px) =============== */
+@media screen and (max-width: 479px) and (min-width: 360px) {
+  body::before {
+    background-size: cover !important;
+  }
+
+  h1#characterName {
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+  }
+  #character {
+    display: none;
+  }
+  #userInfo {
+    top: 5%;
+    width: 500px;
+    height: 350px;
+    transform: scale(0.75);
+    left: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+  #selectOptionsBox {
+    flex-direction: column-reverse;
+    gap: 15px;
+    bottom: 9%;
+    background: transparent !important;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #selectOptionsBox button {
+    padding: 5px;
+    box-shadow: none !important;
+  }
+
+  #heroPointsBox {
+    bottom: 16%;
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  #cajaPrincipal,
+  #levelWindow {
+    width: 92vw;
+    height: 88vh;
+  }
+
+  #heroes {
+    width: 50px;
+    height: 50px;
+    left: 20px;
+  }
+
+  #fancyToggleBtn {
+    right: 20px;
+    z-index: 0;
+    position: absolute;
+    border-radius: 10px;
+  }
+
+  #champSelectBox {
+    width: 370px !important;
+    max-height: 550px;
+    top: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #champSelectBox div {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* =============== Mobile small (below 360px) =============== */
+@media screen and (max-width: 359px) {
+  body::before {
+    background-size: cover !important;
+  }
+
+  h1#characterName {
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+  }
+  #character {
+    display: none;
+  }
+  #userInfo {
+    top: 5%;
+    width: 500px;
+    height: 350px;
+    transform: scale(0.75);
+    left: 50%;
+    transform: translateX(-50%) scale(0.75);
+  }
+  #selectOptionsBox {
+    flex-direction: column-reverse;
+    gap: 15px;
+    bottom: 9%;
+    background: transparent !important;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #selectOptionsBox button {
+    padding: 5px;
+    box-shadow: none !important;
+  }
+
+  #heroPointsBox {
+    bottom: 16%;
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  #cajaPrincipal,
+  #levelWindow {
+    width: 92vw;
+    height: 88vh;
+  }
+
+  #heroes {
+    width: 50px;
+    height: 50px;
+    left: 20px;
+  }
+
+  #fancyToggleBtn {
+    right: 20px;
+    z-index: 0;
+    position: absolute;
+    border-radius: 10px;
+  }
+
+  #champSelectBox {
+    width: 370px !important;
+    max-height: 550px;
+    top: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #champSelectBox div {
+    width: 100px;
+    height: 100px;
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Clash - Fight</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="stylesheet" href="./css/combat.css">
+</head>
+
+<body>
+
+    <div id="exit">
+        
+    </div>
+
+    <div id="yourHeroBox">
+        <div class="bg-layer"></div>
+
+        <div id="yourStatBox">
+            <div id="heroName">
+                <h1>HeroName</h1>
+            </div>
+
+            <div id="hpBox">
+                <img src="./assets/img/hp.png" alt="hp">
+                <div id="hps"></div>
+            </div>
+
+            <div id="manaBox">
+                <img src="./assets/img/mana.png" alt="mana">
+                <div id="mana"></div>
+            </div>
+        </div>
+
+        <div id="abilitiesBox">
+            <div id="profileIco"></div>
+
+            <div id="abilities">
+                <div id="heroAb1"></div>
+                <div id="heroAb2"></div>
+                <div id="heroAb3"></div>
+                <div id="heroAb4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="enemyBox">
+        <div class="bg-layer"></div>
+
+        <div id="enemyStatBox">
+            <div id="enemyName">
+                <h1>EnemyName</h1>
+            </div>
+
+            <div id="enemyhpBox">
+                <div id="enemyhps"></div>
+                <img src="./assets/img/hp.png" alt="hp">
+            </div>
+
+            <div id="enemymanaBox">
+                <div id="enemymana"></div>
+                <img src="./assets/img/mana.png" alt="mana">
+            </div>
+        </div>
+
+        <div id="enemyabilitiesBox">
+            <div id="enemyprofileIco"></div>
+
+            <div id="enemyabilities">
+                <div id="enemyAb1"></div>
+                <div id="enemyAb2"></div>
+                <div id="enemyAb3"></div>
+                <div id="enemyAb4"></div>
+            </div>
+        </div>
+    </div>
+    <!-- BEFORE COMBAT LAYER -->
+    <script type="module" src="./js/combat.js"></script>
+</body>
+
+</html>

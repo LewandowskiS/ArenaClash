@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="./css/registro.css">
+  <script type="module" src="./js/register.js"></script>
+</head>
+<body>
+  <div class="register-container">
+    <div class="buttonBack">
+      <a href="./login.html"><img src="./assets/img/home.png" alt="Home button"></a>
+    </div>
+
+    <form id="formulario" class="register-form">
+      <h1>Register</h1>
+
+      <label>Username</label>
+      <input type="text" id="username" name="username" required autocomplete="off">
+
+      <label>Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" id="passConfirm" name="passConfirm" required>
+
+      <label>Profile Picture</label>
+      <div class="custom-file-upload">
+        <input type="file" id="image" name="image" accept="image/*" hidden>
+        <button type="button" id="chooseFileBtn">Choose File</button>
+        <span id="fileName">No file chosen</span>
+      </div>
+
+      <div id="imagePreviewContainer">
+        <img id="imagePreview" src="" alt="Selected Image">
+      </div>
+
+      <button id="botonSub" type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("image");
+    const chooseBtn = document.getElementById("chooseFileBtn");
+    const fileName = document.getElementById("fileName");
+    const preview = document.getElementById("imagePreview");
+
+    chooseBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        fileName.textContent = file.name;
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+      } else {
+        fileName.textContent = "No file chosen";
+        preview.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Arena - Login</title>
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+    <img id="sword-abs" src="./assets/img/sword.png" alt="">
+    <div id="container">
+        <svg id="svglogged" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+        <div id="loggedBox">
+            <div id="heroIconBox">
+
+            </div>
+            <div id="heroStatBox">
+                <h2 id="usernametitle"></h2>
+                <div class="heroStatLevelBox">
+                    <h3>Level: </h3>
+                    <p id="heroLevel"></p>
+                </div>
+            </div>
+
+            <div id="confirmBox">
+                <button id="denyBtn">
+                    <svg class="deny" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <button id="confirmBtn">
+                    <svg class="accept" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <svg id="svg1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+        </svg>
+        <svg id="svg2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+        </svg>
+        <form id="form" action="">
+            <h1>Login</h1>
+            <div class="usernameBox">
+                <label for="username">Username</label>
+                <input id="username" type="text" required maxlength="20" autocomplete="off">
+            </div>
+
+            <div class="passwordBox">
+                <label for="password">Password</label>
+                <input id="password" type="password" required autocomplete="off" maxlength="20">
+            </div>
+
+            <button id="btnLogin">
+                <img src="./assets/img/sword.png" alt="sword" id="sword">
+            </button>
+        </form>
+        <a href="">
+            <div id="registerBox">
+            </div>
+        </a>
+    </div>
+    <script type="module" src="./js/login.js"></script>
+
+</body>
+
+</html>

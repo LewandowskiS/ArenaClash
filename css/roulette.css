@@ -1,0 +1,216 @@
+@font-face {
+  font-family: "KnightWarrior";
+  src: url("../assets/fonts/KnightWarrior-w16n8.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* ===========================
+   Estilos Generales
+=========================== */
+body {
+  background: radial-gradient(circle at center, #1e0037, #0c001a);
+  font-family: "KnightWarrior", sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  letter-spacing: 5px;
+}
+
+h1 {
+  margin-top: 20px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ===========================
+   Contenedor de la ruleta
+=========================== */
+#container {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  height: 300px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #6a1b9a, #8e24aa, #6a1b9a);
+  background-size: 400% 400%;
+  border-radius: 20px;
+  box-shadow: 0px 0px 30px rgba(137, 118, 206, 0.4);
+  overflow: hidden;
+  z-index: 10;
+  animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#roulette {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  transition: transform 4s cubic-bezier(0.15, 0.85, 0.35, 1);
+  position: relative;
+  z-index: 10;
+}
+
+/* ===========================
+   Cartas de recompensa
+=========================== */
+.reward-card {
+  width: 150px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  color: #222;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid yellow;
+}
+
+.reward-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  border: 2px solid yellow;
+}
+
+.reward-card[data-value^="-"] {
+  background: rgba(255, 0, 0, 0.2);
+  border: 2px solid rgba(255, 0, 0, 0.5);
+}
+
+.reward-card[data-value^="+"] {
+  background: rgba(0, 255, 0, 0.2);
+  border: 2px solid rgba(0, 255, 0, 0.5);
+}
+
+/* ===========================
+   Puntero central
+=========================== */
+#pointer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: red;
+  transform: translateX(-50%);
+  z-index: 20;
+  box-shadow: 0 0 10px red;
+  animation: pointerGlow 1.2s infinite ease-in-out;
+}
+
+@keyframes pointerGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px red;
+  }
+  50% {
+    box-shadow: 0 0 30px red;
+  }
+}
+/* ===========================
+   Botón
+=========================== */
+#btnStart {
+  margin-top: 30px;
+  padding: 15px 40px;
+  font-size: 20px;
+  font-family: "KnightWarrior", sans-serif;
+  letter-spacing: 5px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #6a1b9a, #8e24aa);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+#btnStart:hover:not(.disabled) {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #8e24aa, #ab47bc);
+}
+
+#btnStart.disabled {
+  background: gray;
+  cursor: not-allowed;
+  filter: brightness(0.7);
+}
+/* Overlay para carta ganadora */
+#cardOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#cardOverlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#cardOverlay .reward-card {
+  width: 400px;
+  height: 600px;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+  border: 3px solid gold;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+#cardOverlay .menuBtn {
+  padding: 15px 40px;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #6a1b9a, #8e24aa);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+#cardOverlay .menuBtn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #8e24aa, #ab47bc);
+}

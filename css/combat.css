@@ -1,0 +1,1107 @@
+@font-face {
+  font-family: "Bloodrops";
+  src: url("../assets/fonts/BloodropspersonaluseBold-mL0g2.otf")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DripOctober";
+  src: url("../assets/fonts/DripOctober-vm0JA.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FizzyBlood";
+  src: url("../assets/fonts/FizzybloodpersonaluseBold-K7q0l.otf")
+      format("opentype"),
+    url("../assets/fonts/FizzybloodpersonaluseBold-MVxpn.otf")
+      format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HomeVideo";
+  src: url("../assets/fonts/HomeVideo-BLG6G.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HomeVideo";
+  src: url("../assets/fonts/HomeVideoBold-R90Dv.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KnightWarrior";
+  src: url("../assets/fonts/KnightWarrior-w16n8.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------- */
+/* -------------------------------------- */
+/* -------------------------------------- */
+
+@keyframes container {
+  0% {
+    top: -100%;
+  }
+
+  50% {
+    top: 5%;
+  }
+
+  100% {
+    top: 0%;
+  }
+}
+
+@keyframes titulo {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRed {
+  0% {
+    box-shadow: 0px 0px 50px rgba(209, 0, 0, 0.493) inset;
+  }
+
+  50% {
+    box-shadow: 0px 0px 200px rgb(209, 0, 0) inset;
+  }
+
+  100% {
+    box-shadow: 0px 0px 50px rgba(209, 0, 0, 0.459) inset;
+  }
+}
+
+@keyframes dropDown {
+  0% {
+    top: -100%;
+  }
+
+  50% {
+    top: 5%;
+  }
+
+  100% {
+    top: -3%;
+  }
+}
+
+@keyframes sword {
+  0% {
+    top: -100%;
+  }
+
+  100% {
+    top: 200%;
+  }
+}
+
+/* ------------------------------------- */
+/* ------------------------------------- */
+/* ------------------------------------- */
+* {
+  padding: 0;
+  margin: 0;
+  cursor: url("../assets/img/cursor_default.png") 16 16, auto;
+}
+
+img,
+iframe,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  background: none;
+  border: none;
+}
+
+:root {
+  --purple: rgb(137, 118, 206);
+  --white: rgb(243, 241, 241);
+  --gray: rgb(85, 72, 84);
+}
+
+body {
+  background: rgb(85, 72, 84);
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  transition: 0.5s ease;
+  align-items: center;
+  position: relative;
+  height: 100vh;
+  font-family: "KnightWarrior";
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.6),
+    transparent
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+#yourHeroBox {
+  width: 50%;
+  height: 100vh;
+  position: relative;
+}
+
+#yourHeroBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: right center;
+  /* hero side focus */
+  filter: brightness(55%) blur(3px);
+  box-shadow: 0px 0px 30px black inset;
+  z-index: -1;
+}
+
+#yourStatBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 150px;
+  gap: 10px;
+  color: white;
+}
+
+#hpBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#hps {
+  width: 90%;
+  position: relative;
+  height: 30px;
+  filter: drop-shadow(0px 0px 5px rgb(250, 1, 1));
+  border: 3px solid red;
+  border-radius: 20px;
+  background: none;
+  /* remove default purple */
+  box-shadow: 0px 0px 20px #00000081 inset;
+}
+
+#hpBox img {
+  width: 50px;
+  filter: drop-shadow(0px 0px 5px red);
+}
+
+#manaBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#mana {
+  width: 90%;
+  position: relative;
+  height: 30px;
+  filter: drop-shadow(0px 0px 5px rgb(168, 248, 237));
+  border: 3px solid rgb(168, 248, 237);
+  border-radius: 20px;
+  background: none;
+  /* remove default purple */
+  box-shadow: 0px 0px 20px #00000081 inset;
+}
+
+#manaBox img {
+  filter: drop-shadow(0px 0px 5px rgb(168, 248, 237));
+  width: 45px;
+}
+
+#heroName {
+  display: flex;
+  text-shadow: 0px 0px 5px white;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+  letter-spacing: 10px;
+}
+
+#abilitiesBox {
+  width: 100%;
+  height: 130px;
+  background: var(--purple);
+  position: absolute;
+  bottom: 0;
+}
+
+#profileIco {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  position: absolute;
+  top: -100%;
+  left: -5%;
+  box-shadow: 0px 0px 40px #00000088 inset;
+  border: 15px solid rgb(121, 26, 129);
+  background: rgb(80, 47, 75);
+}
+
+#abilities {
+  width: 70%;
+  height: 130px;
+  position: absolute;
+  right: 0;
+  gap: 3px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#enemyBox {
+  position: relative;
+  width: 50%;
+  height: 100vh;
+}
+
+#enemyBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: left center;
+  /* mirror focus */
+  filter: brightness(55%) blur(3px);
+  box-shadow: 0px 0px 30px black inset;
+  z-index: -1;
+  transform: scaleX(-1);
+  /* visually flips the image */
+}
+
+#enemyStatBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 150px;
+  gap: 10px;
+  color: white;
+}
+
+#enemyhpBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ⚖️ Equal inner spacing for all HP and mana bars */
+#hpBox,
+#manaBox,
+#enemyhpBox,
+#enemymanaBox {
+  padding: 0 40px;
+  /* Adds space between bars and edges */
+  box-sizing: border-box;
+}
+
+/* Make bars fill padded area evenly */
+#hps,
+#mana,
+#enemyhps,
+#enemymana {
+  width: 100%;
+}
+
+/* Keep HP and Mana icons fixed in place */
+#hpBox img,
+#manaBox img,
+#enemyhpBox img,
+#enemymanaBox img {
+  flex-shrink: 0;
+  /* prevents them from shrinking */
+  width: 45px;
+  /* fixed width */
+  height: auto;
+  /* keeps correct aspect ratio */
+}
+
+/* Ensure bars take the remaining space */
+#hpBox,
+#manaBox,
+#enemyhpBox,
+#enemymanaBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* space between icon and bar */
+}
+
+#hps,
+#mana,
+#enemyhps,
+#enemymana {
+  flex-grow: 1;
+  /* makes bars stretch to fill space */
+  width: auto;
+  /* width controlled by flex now */
+}
+
+#enemyhps {
+  width: 90%;
+  position: relative;
+  height: 30px;
+  filter: drop-shadow(0px 0px 5px red);
+  border: 3px solid red;
+  border-radius: 20px;
+  background: none;
+  /* remove default purple */
+  box-shadow: 0px 0px 20px #00000081 inset;
+}
+
+#enemyhpBox img {
+  filter: drop-shadow(0px 0px 5px red);
+  width: 50px;
+}
+
+#enemymanaBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#enemymana {
+  width: 90%;
+  position: relative;
+  height: 30px;
+  filter: drop-shadow(0px 0px 5px rgb(168, 248, 237));
+  border: 3px solid rgb(168, 248, 237);
+  border-radius: 20px;
+  background: none;
+  /* remove default purple */
+  box-shadow: 0px 0px 20px #00000081 inset;
+}
+
+/* ------------ */
+
+/* Hero bars shrink from right → left */
+#hps::before,
+#mana::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+  transform-origin: right;
+  /* <-- SHRINK from right */
+}
+
+#hps::before {
+  background: red;
+  box-shadow: 0 0 10px red inset;
+}
+
+#mana::before {
+  background: rgb(153, 236, 241);
+  box-shadow: 0 0 10px rgb(153, 236, 241) inset;
+}
+
+/* Enemy bars shrink from left → right */
+/* Enemy bars shrink from left → right */
+#enemyhps::before,
+#enemymana::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* keep left:0 for enemy too */
+  height: 100%;
+  width: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+  transform-origin: left;
+  /* <-- SHRINK from left */
+}
+
+#enemyhps::before {
+  background: red;
+  box-shadow: 0 0 10px red inset;
+}
+
+#enemymana::before {
+  background: rgb(153, 236, 241);
+  box-shadow: 0 0 10px rgb(153, 236, 241) inset;
+}
+
+/* Number on top, centered */
+#hps::after,
+#mana::after,
+#enemyhps::after,
+#enemymana::after {
+  content: attr(data-value);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 3px black;
+  pointer-events: none;
+}
+
+/* ------------ */
+
+#enemymanaBox img {
+  width: 45px;
+}
+
+#enemyName {
+  display: flex;
+  text-shadow: 0px 0px 5px white;
+  color: white;
+  align-items: center;
+  margin-top: 25px;
+  justify-content: center;
+  letter-spacing: 10px;
+}
+
+#enemyabilitiesBox {
+  width: 100%;
+  height: 130px;
+  background: rgb(165, 27, 27);
+  position: absolute;
+  bottom: 0;
+}
+
+#enemyprofileIco {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  position: absolute;
+  top: -100%;
+  right: -5%;
+  border: 15px solid rgb(165, 27, 27);
+  background: rgb(165, 27, 27);
+}
+
+#enemyabilities {
+  width: 70%;
+  height: 130px;
+  position: absolute;
+  left: 0;
+  gap: 3px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#abilities div,
+#enemyabilities div {
+  width: 100px;
+  height: 100px;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  border-radius: 20px;
+  background-color: rgb(109, 64, 107);
+  /* fallback color */
+  border: 7px solid rgb(101, 12, 104);
+  /* you can keep enemy border separate if you want */
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.616);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: 0.5s ease;
+}
+
+#enemyabilities div {
+  cursor: not-allowed;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+#yourHeroBox img {
+  animation: slideInLeft 1s ease forwards;
+}
+
+#enemyBox img {
+  animation: slideInRight 1s ease forwards;
+}
+
+@keyframes breathing {
+  0%,
+  100% {
+    transform: translateX(0%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(0%) translateY(-5px);
+  }
+}
+
+#yourHeroBox img,
+#enemyBox img {
+  animation: breathing 2s ease-in-out infinite;
+}
+
+/* ⚡ Flashy white border + glow for hero abilities and ultimate */
+#abilities div,
+#ultimateBox div,
+#profileIco {
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.548);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* 💥 Stronger glow when hovered */
+#abilities div:hover,
+#ultimateBox div:hover,
+#profileIco:hover {
+  box-shadow: 0 0 40px rgba(255, 255, 255, 1);
+  border-color: rgb(255, 255, 255);
+}
+
+#profileIco.ready {
+  border: 10px solid gold;
+  animation: pulseGold 1s infinite alternate;
+}
+
+@keyframes pulseGold {
+  from {
+    box-shadow: 0 0 20px gold;
+  }
+
+  to {
+    box-shadow: 0 0 50px gold;
+  }
+}
+
+#yourHeroBox,
+#enemyBox {
+  width: 50%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  /* prevents any bleed-over */
+}
+
+/* remove the small visible line between both sides */
+#yourHeroBox,
+#enemyBox {
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hero and enemy background layers */
+#yourHeroBox .bg-layer,
+#enemyBox .bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(55%) blur(0px) contrast(110%);
+  z-index: -1;
+}
+
+#enemyBox .bg-layer {
+  transform: scaleX(-1);
+}
+
+#hps::before {
+  width: var(--hp-width, 100%);
+  transform-origin: right;
+  background: red;
+  box-shadow: 0 0 10px red inset;
+}
+
+#mana::before {
+  width: var(--mana-width, 100%);
+  transform-origin: right;
+  background: rgb(153, 236, 241);
+  box-shadow: 0 0 10px rgb(153, 236, 241) inset;
+}
+
+#enemyhps::before {
+  width: var(--enemy-hp-width, 100%);
+  transform-origin: left;
+  background: red;
+  box-shadow: 0 0 10px red inset;
+}
+
+#enemymana::before {
+  width: var(--enemy-mana-width, 100%);
+  transform-origin: left;
+  background: rgb(153, 236, 241);
+  box-shadow: 0 0 10px rgb(153, 236, 241) inset;
+}
+
+/* Damaged Animation Shake ykwim */
+
+@keyframes takeDamage {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(calc(-50% - 15px), 0, 0);
+  }
+
+  50% {
+    transform: translate3d(calc(-50% + 15px), 0, 0);
+  }
+
+  75% {
+    transform: translate3d(calc(-50% - 8px), 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.taking-damage {
+  animation: takeDamage 0.3s ease;
+}
+
+.btnNext:hover {
+  transition: 0.5ease;
+  transform: scale(1.1);
+  filter: brightness(130%);
+}
+
+#exit {
+  width: 100px;
+  background: url("../assets/img/exit_logo.png");
+  background-position: bottom;
+  background-size: 80%;
+  cursor: url("../assets/img/cursor_hover.png") 16 16, auto;
+  filter: contrast(120%);
+  background-repeat: no-repeat;
+  background-color: rgb(240, 214, 65);
+  height: 60px;
+  position: absolute;
+  z-index: 999;
+  left: 50%;
+  box-shadow: 0px 0px 50px rgba(0, 0, 0, 0) inset;
+  top: 0;
+  transition: 0.5s ease;
+  translate: -50% 0;
+  clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+}
+
+#exit:hover {
+  box-shadow: 0px 0px 50px black inset;
+  transform: scale(1.2);
+}
+
+
+
+@media screen and (max-width: 1440px) {
+  
+}
+
+@media screen and (max-width: 1024px) {
+  #abilities {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  #abilities div {
+    width: 80px;
+    height: 80px;
+    border: 1px solid purple;
+  }
+
+  #profileIco {
+    width: 150px;
+    height: 150px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+  } 
+
+  #enemyabilities {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #enemyabilities div{
+    width: 80px;
+    height: 80px;
+    border: 1px solid purple;
+  }
+
+   #enemyprofileIco {
+    width: 150px;
+    height: 150px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+  } 
+}
+
+@media screen and (max-width: 768px) {
+   #abilities {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    padding: 2px;
+    flex-wrap: wrap;
+  }
+  
+  #abilities div {
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+  #profileIco {
+    width: 180px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 70px;
+  } 
+
+  #enemyabilities {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    padding: 2px;
+    flex-wrap: wrap;
+  }
+
+
+  .heroDisplayText {
+    font-size: 20px;
+    text-align: center;
+    top: 30% !important;
+  }
+
+  #enemyabilities div{
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+   #enemyprofileIco {
+    width: 180px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 70px;
+  } 
+}
+
+@media screen and (max-width: 425px) {
+  #abilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: 57%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+  
+
+   .heroDisplayText {
+    font-size: 38px !important;
+    text-align: center; 
+    top: 45% !important;
+  }
+
+
+  #abilities div {
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+  #profileIco {
+    width: 180px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+    margin-left: 20px;
+  } 
+
+  #enemyabilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: -7%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+
+  #enemyabilities div{
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+   #enemyprofileIco {
+    width: 180px;
+    margin-right: 20px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+  }  
+  .heroAbilityName {
+    text-align: center;
+  }
+
+  .btnNext {
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100px;
+    height: 40px;
+    align-self: center;
+    translate: -50% 0;
+  }
+  .textoResultado {
+    position: absolute !important;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  #abilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: 57%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+
+  
+  #abilities div {
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+
+  .heroDisplayText {
+    font-size: 38px !important;
+    text-align: center; 
+    top: 45% !important;
+  }
+
+  .heroAbilityName {
+    text-align: center;
+  }
+
+  #profileIco {
+    width: 180px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+    margin-left: 20px;
+  } 
+
+  #enemyabilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: -7%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+
+  #enemyabilities div{
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+   #enemyprofileIco {
+    width: 180px;
+    margin-right: 20px;
+    height: 180px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+  }  
+
+  .btnNext {
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100px;
+    height: 40px;
+    align-self: center;
+    translate: -50% 0;
+  }
+
+  .textoResultado {
+    position: absolute !important;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  #abilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: 57%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+  
+  #abilities div {
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+  #profileIco {
+    width: 150px;
+    height: 150px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+    margin-left: 3px;
+  } 
+
+  #enemyabilities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    height: 50% !important;
+    padding: 2px;
+    top: -300%;
+    left: -7%;
+    flex-wrap: wrap;
+    position: absolute !important;
+  }
+
+  #enemyabilities div{
+    width: 60px;
+    height: 60px;
+    border: 1px solid purple;
+  }
+
+   #enemyprofileIco {
+    width: 150px;
+    margin-right: 0px;
+    height: 150px;
+    border-width: 10px;
+    border-radius: 10px !important;
+    margin-top: 100px;
+  }  
+
+  .btnNext {
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100px;
+    height: 40px;
+    align-self: center;
+    translate: -50% 0;
+  }
+
+  .textoResultado {
+    position: absolute !important;
+    text-align: center;
+  } 
+}
